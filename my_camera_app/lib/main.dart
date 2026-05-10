@@ -1,37 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:my_camera_app/presentation/camera_notifier.dart';
-import 'package:my_camera_app/presentation/camera_screen.dart';
-import 'package:my_camera_app/services/camera_service.dart';
-import 'package:my_camera_app/services/permission_service.dart';
 import 'package:provider/provider.dart';
 
+import 'core/theme/app_theme.dart';
+import 'features/call/presentation/providers/call_provider.dart';
+import 'features/call/presentation/screens/join_screen.dart';
+
 void main() {
-  runApp(const CameraApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const VideoCallApp());
 }
 
-class CameraApp extends StatelessWidget {
-  const CameraApp({super.key});
+class VideoCallApp extends StatelessWidget {
+  const VideoCallApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: <ChangeNotifierProvider<CameraNotifier>>[
-        ChangeNotifierProvider<CameraNotifier>(
-          create: (_) => CameraNotifier(
-            cameraService: CameraService(),
-            permissionService: PermissionService(),
-          ),
-        ),
-      ],
+    return ChangeNotifierProvider<CallProvider>(
+      create: (_) => CallProvider(),
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Camera Recorder',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey),
-          scaffoldBackgroundColor: Colors.black,
-          useMaterial3: true,
-        ),
-        home: const CameraScreen(),
+        title: '1-on-1 Video Call',
+        theme: AppTheme.darkTheme,
+        home: const JoinScreen(),
       ),
     );
   }
